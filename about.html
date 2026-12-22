@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shruti Yoga - About and Policies (draft)</title>
+<meta name="claude:search" content="About and policy pages draft for Shruti Yoga, a yoga creator's website with About, Contact, Disclaimer, Affiliate Disclosure and Privacy Policy views, switched by hash links, using a sunrise palette with Poppins and Inter fonts. Includes a contact form preview and placeholders for personal details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sun:#fff6ec;--peach:#ffd9c0;--coral:#ff7e5f;--coral-d:#f06a4c;--honey:#ffc96b;--mint:#a8e6cf;--mint-d:#2f8f7a;--teal:#0f4c4a;--ink:#1d3b3a;--muted:#4f6664;--white:#ffffff;
+    --line:rgba(15,76,74,.12);--ease:cubic-bezier(.2,.7,.2,1);
+    --head:"Poppins",system-ui,sans-serif;--sans:"Inter",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--sun);color:var(--ink);font-size:15px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button,input,textarea{font:inherit}
+  h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.2;letter-spacing:-.01em;color:var(--teal)}
+  h1{font-size:40px;margin-bottom:10px}
+  h2{font-size:22px;margin:28px 0 8px}
+  h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+  p{margin-bottom:10px}
+  ul{margin:6px 0 12px 20px}
+  li{margin-bottom:6px}
+  em{font-style:normal;color:var(--coral)}
+  :focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
+  .wrap{width:100%;padding:0 4vw}
+  section.view{padding:48px 0;display:none}
+  section.view.active{display:block;animation:fade .7s var(--ease) both}
+  @keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.06)}}
+  @keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(260%) skewX(-20deg)}}
+  @keyframes ripple{to{transform:scale(2.8);opacity:0}}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mint-d);margin-bottom:10px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--coral);border-radius:2px}
+  .lead{color:var(--muted);font-size:16px;max-width:620px}
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--honey),var(--coral),var(--mint-d));transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+  header.top{position:sticky;top:0;background:rgba(255,246,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:30;transition:box-shadow .4s}
+  header.top.scrolled{box-shadow:0 10px 30px rgba(15,76,74,.08)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:17px;font-weight:600;color:var(--teal)}
+  .brand .logo{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--honey),var(--coral));transition:transform .6s var(--ease)}
+  .brand:hover .logo{transform:rotate(-18deg) scale(1.1)}
+  nav.menu{display:flex;gap:20px;font-size:13.5px;font-weight:500;color:var(--muted);flex-wrap:wrap}
+  nav.menu a{position:relative;padding:4px 0;transition:color .25s}
+  nav.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--coral);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+  nav.menu a:hover{color:var(--teal)}
+  nav.menu a:hover::after,nav.menu a.active::after{transform:scaleX(1);transform-origin:left}
+  nav.menu a.active{color:var(--teal);font-weight:600}
+
+  .hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 90% -20%,var(--peach),transparent 60%),radial-gradient(700px 380px at -10% 120%,var(--mint),transparent 60%),var(--sun);padding:56px 0 36px}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.4}
+  .orb.o1{width:280px;height:280px;background:var(--honey);top:-120px;left:-100px;animation:drift 16s ease-in-out infinite}
+  .orb.o2{width:240px;height:240px;background:var(--mint);bottom:-100px;right:6%;animation:drift 20s ease-in-out infinite reverse}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+  .hero .card-note{background:var(--white);border-radius:18px;padding:20px 22px;box-shadow:0 12px 26px rgba(15,76,74,.08);font-size:14px;color:var(--muted)}
+  .hero .card-note b{display:block;font-family:var(--head);font-size:15px;color:var(--teal);margin-bottom:6px;font-weight:600}
+
+  .layout{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start}
+  .side{position:sticky;top:90px;background:var(--white);border-radius:18px;padding:16px;box-shadow:0 10px 24px rgba(15,76,74,.07)}
+  .side a{display:block;padding:9px 12px;border-radius:12px;font-size:14px;color:var(--muted);font-weight:500;transition:background .25s,color .25s,transform .3s var(--ease)}
+  .side a:hover{background:var(--sun);color:var(--teal);transform:translateX(3px)}
+  .side a.active{background:var(--teal);color:var(--sun)}
+  .article{background:var(--white);border-radius:24px;padding:40px 44px;box-shadow:0 14px 34px rgba(15,76,74,.07)}
+  .article .updated{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+  .placeholder{background:#fff3d6;border-radius:8px;padding:0 4px;color:#7a4b00}
+  .callout{background:var(--sun);border-left:3px solid var(--coral);border-radius:12px;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--muted)}
+
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  .info{background:var(--white);border-radius:20px;padding:24px;box-shadow:0 10px 24px rgba(15,76,74,.07);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .info:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(15,76,74,.14)}
+  .info b{font-family:var(--head);font-size:15px;color:var(--teal);display:block;margin-bottom:4px}
+  .info span{font-size:14px;color:var(--muted)}
+  form.contact{background:var(--white);border-radius:20px;padding:26px;box-shadow:0 10px 24px rgba(15,76,74,.07);display:grid;gap:12px}
+  form.contact label{font-size:13px;font-weight:600;color:var(--teal)}
+  form.contact input,form.contact textarea,form.contact select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--sun);color:var(--ink);font-size:14px;transition:border-color .25s,box-shadow .25s}
+  form.contact input:focus,form.contact textarea:focus,form.contact select:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,126,95,.18)}
+  form.contact textarea{min-height:120px;resize:vertical}
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;border:none;cursor:pointer;justify-self:start;transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .35s;isolation:isolate}
+  .btn::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-140%) skewX(-20deg);z-index:-1}
+  .btn:hover::before{animation:shine .9s var(--ease)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-solid{background:var(--coral);color:#fff;box-shadow:0 10px 22px rgba(255,126,95,.3)}
+  .btn-solid:hover{background:var(--coral-d)}
+  .btn-ghost{border:1.5px solid var(--teal);color:var(--teal);background:transparent}
+  .btn-ghost:hover{background:var(--teal);color:var(--sun)}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);width:20px;height:20px;transform:scale(0);pointer-events:none;animation:ripple .7s linear}
+  .form-status{font-size:13.5px;color:var(--muted);min-height:20px}
+
+  .faq{display:grid;gap:10px}
+  .faq details{background:var(--sun);border-radius:14px;padding:14px 18px}
+  .faq summary{list-style:none;cursor:pointer;font-family:var(--head);font-size:15px;font-weight:600;color:var(--teal);display:flex;justify-content:space-between;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:20px;color:var(--coral);transition:transform .4s var(--ease)}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--muted);margin:8px 0 0;font-size:14px}
+
+  footer{padding:34px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-weight:500}
+  footer .links a:hover{color:var(--coral)}
+  .health{font-size:12px;margin-top:8px;max-width:700px}
+  .totop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--coral);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 10px 22px rgba(255,126,95,.4);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s var(--ease);z-index:40}
+  .totop.show{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .hero .wrap,.layout,.contact-grid{grid-template-columns:1fr}
+    .side{position:static}
+    h1{font-size:30px}
+    .article{padding:26px 22px}
+    nav.menu{display:none}
+    section.view{padding:36px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://claude.ai/artifact/RGutMpMkmQtja3t9neDd1z" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"></span>Shruti Yoga</a>
+    <nav class="menu" aria-label="Pages">
+      <a href="https://claude.ai/artifact/RGutMpMkmQtja3t9neDd1z" target="_blank" rel="noopener">Home</a>
+      <a href="https://claude.ai/artifact/LYPWaFHwsiMVk87ZTuH8Jy" target="_blank" rel="noopener">Store</a>
+      <a href="#about" data-view="about">About</a>
+      <a href="#contact" data-view="contact">Contact</a>
+      <a href="#disclaimer" data-view="disclaimer">Disclaimer</a>
+      <a href="#affiliate" data-view="affiliate">Affiliate disclosure</a>
+      <a href="#privacy" data-view="privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">About this site</p>
+      <h1>The people and the promises <em>behind</em> Shruti Yoga</h1>
+      <p class="lead">Who I am, how to reach me, and the honest details about this site: what it offers, what it doesn't, and how my links work.</p>
+    </div>
+    <div class="card-note">
+      <b>Quick links</b>
+      <a href="#about" data-view="about" style="color:var(--coral);font-weight:600">About me</a> &middot;
+      <a href="#contact" data-view="contact" style="color:var(--coral);font-weight:600">Contact</a> &middot;
+      <a href="#disclaimer" data-view="disclaimer" style="color:var(--coral);font-weight:600">Disclaimer</a> &middot;
+      <a href="#affiliate" data-view="affiliate" style="color:var(--coral);font-weight:600">Affiliate disclosure</a> &middot;
+      <a href="#privacy" data-view="privacy" style="color:var(--coral);font-weight:600">Privacy</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="view-about" data-title="About">
+  <div class="wrap">
+    <div class="layout">
+      <aside class="side">
+        <a href="#about" data-view="about">About me</a>
+        <a href="#contact" data-view="contact">Contact</a>
+        <a href="#disclaimer" data-view="disclaimer">Disclaimer</a>
+        <a href="#affiliate" data-view="affiliate">Affiliate disclosure</a>
+        <a href="#privacy" data-view="privacy">Privacy policy</a>
+      </aside>
+      <article class="article">
+        <p class="eyebrow">About</p>
+        <h1>Hello, I'm <em>Shruti</em></h1>
+        <p class="updated">Last updated: <span class="placeholder">[date]</span></p>
+        <p>Yoga found me at a time when I needed it most. I started practising for [your reason, for example back pain, stress or simply stiffness], and over time it became the way I care for my body and mind.</p>
+        <p>Today I make simple yoga videos for real people: beginners, busy professionals, parents, kids, seniors and anyone who wants to move more comfortably. I share practices for back pain, stress relief, flexibility and gentle routines, along with easy guides on food and daily habits.</p>
+        <h2>What I believe</h2>
+        <ul>
+          <li>Yoga should fit your body, not the other way around.</li>
+          <li>Slow and steady beats fast and painful.</li>
+          <li>Small daily habits make a bigger difference than perfect routines.</li>
+        </ul>
+        <h2>My background</h2>
+        <p><span class="placeholder">[Add your training, certifications or years of practice here. Only list what you can back up.]</span></p>
+        <h2>Why this site</h2>
+        <p>This site is a home for my videos, my articles and my recommended tools. I'm growing it slowly, one practice at a time.</p>
+        <div class="callout">Yoga videos and articles on this site are general information. They are not medical advice. Please read the <a href="#disclaimer" data-view="disclaimer" style="color:var(--coral);font-weight:600">Disclaimer</a> before you practise.</div>
+        <a class="btn btn-solid" href="#contact" data-view="contact" style="margin-top:14px">Say hello →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="view-contact" data-title="Contact">
+  <div class="wrap">
+    <div class="layout">
+      <aside class="side">
+        <a href="#about" data-view="about">About me</a>
+        <a href="#contact" data-view="contact">Contact</a>
+        <a href="#disclaimer" data-view="disclaimer">Disclaimer</a>
+        <a href="#affiliate" data-view="affiliate">Affiliate disclosure</a>
+        <a href="#privacy" data-view="privacy">Privacy policy</a>
+      </aside>
+      <article class="article">
+        <p class="eyebrow">Contact</p>
+        <h1>Let's <em>talk</em></h1>
+        <p class="lead">Questions about a practice, a collaboration or a product? Send a message and I'll reply when I can.</p>
+
+        <div class="contact-grid">
+          <div class="info">
+            <b>Email</b>
+            <span><a href="mailto:shrutinegi2104@gmail.com" style="color:var(--coral);font-weight:600">shrutinegi2104@gmail.com</a></span>
+          </div>
+          <div class="info">
+            <b>Follow me</b>
+            <span><a href="https://www.instagram.com/shruti__yoga/" target="_blank" rel="noopener" style="color:var(--coral);font-weight:600">Instagram</a> &middot; <a href="https://www.facebook.com/ShrutiYoga/" target="_blank" rel="noopener" style="color:var(--coral);font-weight:600">Facebook</a></span>
+          </div>
+        </div>
+
+        <h2>Send a message</h2>
+        <form class="contact" id="contactForm">
+          <div>
+            <label for="cName">Your name</label>
+            <input id="cName" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="cEmail">Your email</label>
+            <input id="cEmail" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="cTopic">What is it about?</label>
+            <select id="cTopic" name="topic">
+              <option>A question about a practice</option>
+              <option>A collaboration or brand enquiry</option>
+              <option>A product or affiliate question</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div>
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" name="message" required></textarea>
+          </div>
+          <button class="btn btn-solid" type="submit">Send message</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+
+        <div class="callout">Please don't send medical questions or describe symptoms here. I can't give medical advice. For health concerns, speak with your doctor.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<section class="view" id="view-disclaimer" data-title="Disclaimer">
+  <div class="wrap">
+    <div class="layout">
+      <aside class="side">
+        <a href="#about" data-view="about">About me</a>
+        <a href="#contact" data-view="contact">Contact</a>
+        <a href="#disclaimer" data-view="disclaimer">Disclaimer</a>
+        <a href="#affiliate" data-view="affiliate">Affiliate disclosure</a>
+        <a href="#privacy" data-view="privacy">Privacy policy</a>
+      </aside>
+      <article class="article">
+        <p class="eyebrow">Disclaimer</p>
+        <h1>Please read <em>before</em> you practise</h1>
+        <p class="updated">Last updated: <span class="placeholder">[date]</span></p>
+
+        <h2>General information only</h2>
+        <p>The videos, articles, guides and other content on Shruti Yoga are for general education and inspiration. They are not a substitute for advice from a doctor, physiotherapist or other qualified health professional.</p>
+
+        <h2>Practise at your own risk</h2>
+        <ul>
+          <li>Listen to your body. Stop immediately if a pose causes sharp, sudden or unusual pain, dizziness or breathlessness.</li>
+          <li>Go at your own pace. Skip any pose you can't do safely, and use props or a wall for support.</li>
+          <li>If you are pregnant, recovering from injury or surgery, or living with a medical condition, speak with your doctor before you start.</li>
+        </ul>
+
+        <h2>Health topics</h2>
+        <p>I share practices for back pain, stress, flexibility and PCOS-friendly routines. These are not treatments or cures. Please speak with your doctor about any ongoing or severe condition, and never stop prescribed medicine because of something you read here.</p>
+
+        <h2>Food and nutrition</h2>
+        <p>Food and habit suggestions are general ideas. They are not personal diet plans. If you have allergies, a medical condition or specific dietary needs, check with a qualified professional.</p>
+
+        <h2>Results</h2>
+        <p>Everyone's body is different. I can't promise any particular result from any practice or product.</p>
+
+        <h2>Links and third-party content</h2>
+        <p>This site links to YouTube, online stores and other websites I don't control. I'm not responsible for their content, prices, policies or products.</p>
+
+        <h2>Changes</h2>
+        <p>I may update this disclaimer from time to time. The date at the top shows when it last changed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AFFILIATE DISCLOSURE -->
+<section class="view" id="view-affiliate" data-title="Affiliate disclosure">
+  <div class="wrap">
+    <div class="layout">
+      <aside class="side">
+        <a href="#about" data-view="about">About me</a>
+        <a href="#contact" data-view="contact">Contact</a>
+        <a href="#disclaimer" data-view="disclaimer">Disclaimer</a>
+        <a href="#affiliate" data-view="affiliate">Affiliate disclosure</a>
+        <a href="#privacy" data-view="privacy">Privacy policy</a>
+      </aside>
+      <article class="article">
+        <p class="eyebrow">Affiliate disclosure</p>
+        <h1>Full transparency on <em>links</em></h1>
+        <p class="updated">Last updated: <span class="placeholder">[date]</span></p>
+
+        <p>Some links on Shruti Yoga are affiliate links. If you click one and buy something, I may receive a small commission from the seller or the affiliate programme. You pay the same price. The commission helps me keep making free videos and guides.</p>
+
+        <h2>What I recommend</h2>
+        <p>I only recommend products I use myself or would confidently suggest to a friend. Affiliate relationships never change my opinion or the advice I give. If a product doesn't suit a particular body or need, I'll say so.</p>
+
+        <h2>Programmes I may join</h2>
+        <p>I may participate in affiliate programmes such as <span class="placeholder">[Amazon Associates India, Flipkart Affiliate or brand programmes you join]</span>. Once you join, add the exact statement each programme requires.</p>
+        <div class="callout">Example statement, to use only if you join Amazon Associates: "As an Amazon Associate I earn from qualifying purchases." Check the current wording in your Associates account.</div>
+
+        <h2>What affiliate links don't do</h2>
+        <ul>
+          <li>They don't change what you pay.</li>
+          <li>They don't guarantee that a product will help your health or your practice.</li>
+          <li>They don't mean I've been paid to review a product, unless I say so clearly.</li>
+        </ul>
+
+        <h2>Sponsored content</h2>
+        <p>If I'm ever paid to promote a product or brand, I will label it clearly as sponsored or as an advertisement.</p>
+
+        <h2>Questions</h2>
+        <p>If you have any questions about a link or a recommendation, please <a href="#contact" data-view="contact" style="color:var(--coral);font-weight:600">contact me</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="view" id="view-privacy" data-title="Privacy policy">
+  <div class="wrap">
+    <div class="layout">
+      <aside class="side">
+        <a href="#about" data-view="about">About me</a>
+        <a href="#contact" data-view="contact">Contact</a>
+        <a href="#disclaimer" data-view="disclaimer">Disclaimer</a>
+        <a href="#affiliate" data-view="affiliate">Affiliate disclosure</a>
+        <a href="#privacy" data-view="privacy">Privacy policy</a>
+      </aside>
+      <article class="article">
+        <p class="eyebrow">Privacy policy</p>
+        <h1>How I look after <em>your</em> information</h1>
+        <p class="updated">Last updated: <span class="placeholder">[date]</span></p>
+
+        <h2>What I collect</h2>
+        <ul>
+          <li><b>Details you give me:</b> your name and email if you contact me or subscribe to the newsletter.</li>
+          <li><b>Basic usage data:</b> pages visited and general device information, collected by the hosting or analytics tools I use.</li>
+        </ul>
+
+        <h2>How I use it</h2>
+        <p>I use your details only to reply to messages, send the newsletter you asked for, and improve this site. I don't sell your personal information.</p>
+
+        <h2>Third-party services</h2>
+        <p>This site may use YouTube, affiliate programmes, Google Fonts and an email provider. Those services have their own privacy policies, which you should read.</p>
+
+        <h2>Cookies</h2>
+        <p>Third-party services may set cookies for analytics or for showing videos and links. You can control cookies in your browser settings.</p>
+
+        <h2>Children</h2>
+        <p>This site is for general audiences. Please ask a parent or guardian before giving personal details to any website.</p>
+
+        <h2>Your choices</h2>
+        <p>You can ask me to see, correct or delete the personal details I hold about you by <a href="#contact" data-view="contact" style="color:var(--coral);font-weight:600">contacting me</a>. You can unsubscribe from the newsletter at any time.</p>
+
+        <div class="callout">This is a starting draft. Before you publish it, check it against the privacy rules that apply where you live and the terms of every service you use.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://claude.ai/artifact/RGutMpMkmQtja3t9neDd1z" target="_blank" rel="noopener">Home</a>
+      <a href="https://claude.ai/artifact/LYPWaFHwsiMVk87ZTuH8Jy" target="_blank" rel="noopener">Store</a>
+      <a href="#about" data-view="about">About</a>
+      <a href="#contact" data-view="contact">Contact</a>
+      <a href="#privacy" data-view="privacy">Privacy Policy</a>
+      <a href="#disclaimer" data-view="disclaimer">Disclaimer</a>
+      <a href="#affiliate" data-view="affiliate">Affiliate Disclosure</a>
+    </div>
+    <p>&copy; 2026 Shruti Yoga &middot; <a href="https://www.instagram.com/shruti__yoga/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/ShrutiYoga/" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="health">The information on this site is general guidance, not medical advice. Please consult your doctor before starting any new practice, especially for back pain, PCOS or other health concerns.</p>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var views = ['about','contact','disclaimer','affiliate','privacy'];
+
+  var bar = document.getElementById('progress');
+  var topbar = document.getElementById('topbar');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var h = document.documentElement;
+    var p = h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1);
+    bar.style.transform = 'scaleX(' + Math.min(Math.max(p,0),1) + ')';
+    topbar.classList.toggle('scrolled', h.scrollTop > 10);
+    toTop.classList.toggle('show', h.scrollTop > 600);
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
+
+  // Hash-based views: #about, #contact, #disclaimer, #affiliate, #privacy
+  function show(name){
+    if(views.indexOf(name) === -1) name = 'about';
+    views.forEach(function(v){
+      document.getElementById('view-' + v).classList.toggle('active', v === name);
+    });
+    document.querySelectorAll('[data-view]').forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('data-view') === name && a.closest('nav,.side'));
+    });
+    document.title = 'Shruti Yoga - ' + document.getElementById('view-' + name).getAttribute('data-title');
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+  function fromHash(){
+    var h = (location.hash || '#about').slice(1);
+    show(h);
+  }
+  document.querySelectorAll('[data-view]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var name = a.getAttribute('data-view');
+      history.replaceState(null, '', '#' + name);
+      show(name);
+    });
+  });
+  addEventListener('hashchange', fromHash);
+  fromHash();
+
+  // Contact form: a preview only. It does not send anything yet.
+  var form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formStatus').textContent = 'Preview only: this form is not connected yet. Add your email or a form service to receive messages.';
+  });
+
+  document.querySelectorAll('.btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      if(reduce) return;
+      var r = btn.getBoundingClientRect();
+      var s = document.createElement('span');
+      s.className = 'ripple';
+      s.style.left = (e.clientX - r.left - 10) + 'px';
+      s.style.top = (e.clientY - r.top - 10) + 'px';
+      btn.appendChild(s);
+      setTimeout(function(){ s.remove(); }, 720);
+    });
+  });
+})();
+</script>
+</body>
+</html>
